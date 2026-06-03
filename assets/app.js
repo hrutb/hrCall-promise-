@@ -4,7 +4,7 @@ const spinner = document.getElementById('spinner');
 
 
 
-function fetchProductId(){ 
+function hrCall(){ 
      
      //To handle asynchronous behaviour of promise we will use promise 
       spinner.classList.remove('d-none');
@@ -14,10 +14,10 @@ function fetchProductId(){
               let success = Math.random() > .5 ;
 
               if(success){ 
-                 let res="Product Id fetched successfully.....! ";
+                 let res="hr call is  successfully.....! ";
                  resolve(res);
               }else{ 
-                 let err =`Product Id fetched failed.....!!!`
+                 let err =`hr call is  failed.....!!!`
                  reject(err);
               }
                
@@ -27,7 +27,7 @@ function fetchProductId(){
     })           
 } 
 
-function fetchProductById(){ 
+function firstRound(){ 
      
      //To handle asynchronous behaviour of promise we will use promise 
       spinner.classList.remove('d-none');
@@ -37,10 +37,10 @@ function fetchProductById(){
               let success = Math.random() > .5 ;
 
               if(success){ 
-                 let res="Product Id fetched successfully.....! ";
+                 let res="first round is successfully.....! ";
                  resolve(res);
               }else{ 
-                 let err =`Product Id fetched failed.....!!!`
+                 let err =`first round is failed.....!!!`
                  reject(err);
               }
                
@@ -50,16 +50,16 @@ function fetchProductById(){
     })           
 } 
 
-function fetchProductDetails(){ 
+function secondRound(){ 
     return new Promise((resolve,reject)=>{
        let success = Math.random() > .5 ;
         
          setTimeout(() => {
             if(success){ 
-                let res = 'Product Details fetched successfully...!'; 
+                let res = 'second round is  fetched successfully...!'; 
                  resolve(res); 
              }else{
-                 let err =`Product Details fetched failed`
+                 let err =`second round is  fetched failed`
                 reject(err);
              } 
         
@@ -72,16 +72,16 @@ function fetchProductDetails(){
 
 
 
-function fetchProductReview(){ 
+function finalRound(){ 
       return new Promise((resolve,reject)=>{ 
         let success =Math.random() > .5 ;
         setTimeout(() => {
            
             if(success){ 
-             let res =`Product Review fetched successfully...!`
+             let res =`final round  is successfully...!`
              resolve(res) ;
             }else{ 
-                let err= 'Product Review fetched failed....!'
+                let err= 'final round  is failed....!'
                  reject(err);
             }
             
@@ -98,16 +98,23 @@ function fetchProductReview(){
 fetchProductId() 
         .then((res)=>{ 
               console.log(res)
-              return fetchProductDetails()
+              
+              return firstRound() ;
          })
          
         .then((res)=>{ 
               console.log(res); 
-              return fetchProductById() ;
-        })
+               return secondRound() ;
+            })
         .then((res)=>{ 
               console.log(res); 
-              return fetchProductReview() ;
+              swal.fire({ 
+                 title:res , 
+                 icon:'success', 
+                 timer:2000
+             })
+              return finalRound() ;
+              
         })
         .catch((err)=>{ 
              console.log(err);
