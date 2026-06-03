@@ -1,0 +1,11 @@
+.spinner{
+      position: fixed;
+      height: 100%;
+      width: 100%;
+      background-color: rgb(222, 240, 255); 
+      display: flex;
+      justify-content: center;
+      align-items:center;
+      top: 0;
+      left:0;
+}
